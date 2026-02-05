@@ -1,69 +1,70 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Search, Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { X } from "lucide-react";
 
 export function FilterBar() {
-    const searchParams = useSearchParams();
     const router = useRouter();
-    const pathname = usePathname();
+    const searchParams = useSearchParams();
 
-    const handleFilter = (key: string, value: string) => {
-        const params = new URLSearchParams(searchParams);
+    const updateFilter = (key: string, value: string) => {
+        const params = new URLSearchParams(searchParams.toString());
         if (value && value !== "_all") {
             params.set(key, value);
         } else {
             params.delete(key);
         }
-        router.replace(`${pathname}?${params.toString()}`);
+        router.push(`?${params.toString()}`);
     };
-
-    const clearFilters = () => {
-        router.replace(pathname);
-    };
-
-    const currentCity = searchParams.get("city") || "";
-    const currentCategory = searchParams.get("category") || "";
 
     return (
-        <div className="bg-white p-4 rounded-xl shadow-sm border mb-8 flex flex-col sm:flex-row gap-4 items-center">
-            <div className="flex-1 w-full sm:w-auto">
-                <Select value={currentCity} onValueChange={(val) => handleFilter("city", val)}>
-                    <SelectTrigger>
-                        <SelectValue placeholder="Toutes les villes" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="_all">Toutes les villes</SelectItem>
-                        <SelectItem value="Casablanca">Casablanca</SelectItem>
-                        <SelectItem value="Marrakech">Marrakech</SelectItem>
-                        <SelectItem value="Agadir">Agadir</SelectItem>
-                        <SelectItem value="Rabat">Rabat</SelectItem>
-                        <SelectItem value="Tanger">Tanger</SelectItem>
-                    </SelectContent>
-                </Select>
+        <div className="flex flex-col sm:flex-row items-end gap-4 bg-white p-5 rounded-[2rem] border border-slate-100 shadow-[0_10px_40px_rgba(0,0,0,0.04)]">
+            <div className="grid grid-cols-2 gap-4 w-full">
+                <div className="space-y-2">
+                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-2">Ville</label>
+                    <Select
+                        defaultValue={searchParams.get("city") || "_all"}
+                        onValueChange={(val: string) => updateFilter("city", val)}
+                    >
+                        <SelectTrigger className="h-12 border-slate-100 bg-slate-50/50 hover:bg-slate-100 transition-all rounded-2xl text-slate-700 font-bold px-5">
+                            <SelectValue placeholder="Toutes les villes" />
+                        </SelectTrigger>
+                        <SelectContent className="rounded-2xl border-slate-100 shadow-2xl p-2 font-bold text-slate-700">
+                            <SelectItem value="_all">Toutes les villes</SelectItem>
+                            <SelectItem value="Casablanca">Casablanca</SelectItem>
+                            <SelectItem value="Marrakech">Marrakech</SelectItem>
+                            <SelectItem value="Agadir">Agadir</SelectItem>
+                            <SelectItem value="Rabat">Rabat</SelectItem>
+                            <SelectItem value="Tanger">Tanger</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+
+                <div className="space-y-2">
+                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-2">Catégorie</label>
+                    <Select
+                        defaultValue={searchParams.get("category") || "_all"}
+                        onValueChange={(val: string) => updateFilter("category", val)}
+                    >
+                        <SelectTrigger className="h-12 border-slate-100 bg-slate-50/50 hover:bg-slate-100 transition-all rounded-2xl text-slate-700 font-bold px-5">
+                            <SelectValue placeholder="Toutes les catégories" />
+                        </SelectTrigger>
+                        <SelectContent className="rounded-2xl border-slate-100 shadow-2xl p-2 font-bold text-slate-700">
+                            <SelectItem value="_all">Toutes les catégories</SelectItem>
+                            <SelectItem value="Nettoyage">Nettoyage & Environnement</SelectItem>
+                            <SelectItem value="Aide Scolaire">Soutien Scolaire</SelectItem>
+                            <SelectItem value="Dons Urgents">Dons & Iftar</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
             </div>
 
-            <div className="flex-1 w-full sm:w-auto">
-                <Select value={currentCategory} onValueChange={(val) => handleFilter("category", val)}>
-                    <SelectTrigger>
-                        <SelectValue placeholder="Toutes les catégories" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="_all">Toutes les catégories</SelectItem>
-                        <SelectItem value="Nettoyage">Nettoyage</SelectItem>
-                        <SelectItem value="Aide Scolaire">Aide Scolaire</SelectItem>
-                        <SelectItem value="Dons Urgents">Dons Urgents</SelectItem>
-                    </SelectContent>
-                </Select>
-            </div>
-
-            {(currentCity || currentCategory) && (
-                <Button variant="ghost" size="icon" onClick={clearFilters} className="shrink-0 text-muted-foreground hover:text-destructive">
-                    <X className="w-5 h-5" />
-                </Button>
-            )}
+            <Button className="h-12 w-full sm:w-auto px-8 bg-primary hover:bg-red-700 text-white rounded-2xl shadow-xl transition-all flex items-center justify-center gap-2 font-black uppercase tracking-widest text-[10px] border-none">
+                <Search className="h-4 w-4" />
+                <span>Rechercher</span>
+            </Button>
         </div>
     );
 }

@@ -60,108 +60,132 @@ export default function SignUpForm() {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="z-50 my-8 flex w-full flex-col gap-5"
+        className="space-y-6"
       >
         <FormField
           control={form.control}
           name="name"
           render={({ field }) => (
-            <FormItem>
+            <FormItem className="space-y-3">
+              <FormLabel className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 ml-2">Nom complet</FormLabel>
               <FormControl>
-                <InputStartIcon icon={UserIcon}>
+                <div className="relative group">
+                  <UserIcon className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30 group-focus-within:text-primary transition-colors" />
                   <Input
-                    placeholder="Name"
-                    className={cn("peer ps-9", getInputClassName("name"))}
+                    placeholder="Mohammed Benjelloun"
+                    className={cn(
+                      "h-14 pl-14 pr-6 bg-white/5 border-white/10 text-white placeholder:text-white/20 rounded-2xl focus:bg-white/10 focus:ring-4 focus:ring-primary/10 transition-all font-bold",
+                      getInputClassName("name")
+                    )}
                     disabled={isPending}
                     {...field}
                   />
-                </InputStartIcon>
+                </div>
               </FormControl>
-              <FormMessage />
+              <FormMessage className="text-xs font-bold text-red-400" />
             </FormItem>
           )}
         />
+
         <FormField
           control={form.control}
           name="email"
           render={({ field }) => (
-            <FormItem>
+            <FormItem className="space-y-3">
+              <FormLabel className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 ml-2">Adresse Email</FormLabel>
               <FormControl>
-                <InputStartIcon icon={MailIcon}>
+                <div className="relative group">
+                  <MailIcon className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30 group-focus-within:text-primary transition-colors" />
                   <Input
                     type="email"
-                    placeholder="Email"
-                    className={cn("peer ps-9", getInputClassName("email"))}
+                    placeholder="nom@exemple.com"
+                    className={cn(
+                      "h-14 pl-14 pr-6 bg-white/5 border-white/10 text-white placeholder:text-white/20 rounded-2xl focus:bg-white/10 focus:ring-4 focus:ring-primary/10 transition-all font-bold",
+                      getInputClassName("email")
+                    )}
                     disabled={isPending}
                     {...field}
                   />
-                </InputStartIcon>
+                </div>
               </FormControl>
-              <FormMessage />
+              <FormMessage className="text-xs font-bold text-red-400" />
             </FormItem>
           )}
         />
 
-
-
-        <FormField
-          control={form.control}
-          name="password"
-          render={({ field }) => (
-            <FormItem>
-              <FormControl>
-                <InputPasswordContainer>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <FormField
+            control={form.control}
+            name="password"
+            render={({ field }) => (
+              <FormItem className="space-y-3">
+                <FormLabel className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 ml-2">Mot de passe</FormLabel>
+                <FormControl>
                   <Input
-                    className={cn("pe-9", getInputClassName("password"))}
-                    placeholder="Password"
+                    type="password"
+                    placeholder="••••••••"
+                    className={cn(
+                      "h-14 px-6 bg-white/5 border-white/10 text-white placeholder:text-white/20 rounded-2xl focus:bg-white/10 focus:ring-4 focus:ring-primary/10 transition-all font-bold",
+                      getInputClassName("password")
+                    )}
                     disabled={isPending}
                     {...field}
                   />
-                </InputPasswordContainer>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+                </FormControl>
+                <FormMessage className="text-xs font-bold text-red-400" />
+              </FormItem>
+            )}
+          />
 
-        <FormField
-          control={form.control}
-          name="confirmPassword"
-          render={({ field }) => (
-            <FormItem>
-              <FormControl>
-                <InputPasswordContainer>
+          <FormField
+            control={form.control}
+            name="confirmPassword"
+            render={({ field }) => (
+              <FormItem className="space-y-3">
+                <FormLabel className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 ml-2">Confirmation</FormLabel>
+                <FormControl>
                   <Input
-                    className={cn("pe-9", getInputClassName("confirmPassword"))}
-                    placeholder="Confirm Password"
+                    type="password"
+                    placeholder="••••••••"
+                    className={cn(
+                      "h-14 px-6 bg-white/5 border-white/10 text-white placeholder:text-white/20 rounded-2xl focus:bg-white/10 focus:ring-4 focus:ring-primary/10 transition-all font-bold",
+                      getInputClassName("confirmPassword")
+                    )}
                     disabled={isPending}
                     {...field}
                   />
-                </InputPasswordContainer>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+                </FormControl>
+                <FormMessage className="text-xs font-bold text-red-400" />
+              </FormItem>
+            )}
+          />
+        </div>
 
-        {/* Gender */}
         <FormField
           control={form.control}
           name="gender"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel>Gender</FormLabel>
-              <GenderRadioGroup
-                value={field.value}
-                onChange={field.onChange}
-              />
-              <FormMessage />
+            <FormItem className="space-y-3">
+              <FormLabel className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 ml-2">Sexe</FormLabel>
+              <FormControl>
+                <div className="bg-white/5 border border-white/10 rounded-2xl p-2 px-6 h-14 flex items-center justify-center">
+                  <GenderRadioGroup
+                    value={field.value}
+                    onChange={field.onChange}
+                  />
+                </div>
+              </FormControl>
+              <FormMessage className="text-xs font-bold text-red-400" />
             </FormItem>
           )}
         />
 
-        <Button type="submit" disabled={isPending} className="mt-5 w-full">
-          Sign Up
+        <Button
+          type="submit"
+          disabled={isPending}
+          className="w-full h-14 bg-primary hover:bg-red-700 text-white font-black uppercase tracking-[0.15em] rounded-2xl shadow-xl shadow-primary/20 transition-all hover:scale-[1.01] active:scale-[0.99] mt-4 border-none"
+        >
+          {isPending ? "Création..." : "Créer mon compte ✨"}
         </Button>
       </form>
     </Form>

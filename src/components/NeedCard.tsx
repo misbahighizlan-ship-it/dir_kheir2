@@ -3,7 +3,7 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { MapPin, Tag, Users } from "lucide-react"
+import { MapPin, Tag, Users, Heart } from "lucide-react"
 import { participerAuBesoin } from "@/lib/actions/home-actions"
 import { useTransition } from "react"
 import { toast } from "sonner"
@@ -17,43 +17,51 @@ export function NeedCard({ need, session }: any) {
             if (result.error) {
                 toast.error(result.error)
             } else {
-                toast.success("Vous participez maintenant !")
+                toast.success("Confirmation : Vous suivez maintenant ce besoin.")
             }
         })
     }
 
     return (
-        <Card>
-            <CardHeader>
-                <CardTitle className="line-clamp-2">{need.titre}</CardTitle>
-                <div className="flex gap-2">
-                    <Badge variant="outline" className="flex items-center gap-1">
-                        <MapPin className="h-3 w-3" />
+        <Card className="saas-card overflow-hidden group">
+            <CardHeader className="p-5 pb-3">
+                <div className="flex flex-wrap gap-2 mb-3">
+                    <Badge variant="outline" className="px-2 py-0 h-6 text-[10px] font-bold uppercase tracking-wider text-muted border-border bg-background">
+                        <MapPin className="h-3 w-3 mr-1" />
                         {need.ville}
                     </Badge>
-                    <Badge variant="secondary" className="flex items-center gap-1">
-                        <Tag className="h-3 w-3" />
+                    <Badge variant="outline" className="px-2 py-0 h-6 text-[10px] font-bold uppercase tracking-wider text-primary border-primary/20 bg-primary/5">
+                        <Tag className="h-3 w-3 mr-1" />
                         {need.categorie}
                     </Badge>
                 </div>
+                <CardTitle className="text-xl font-bold text-slate-800 leading-tight group-hover:text-primary transition-colors">
+                    {need.titre}
+                </CardTitle>
             </CardHeader>
-            <CardContent>
-                <p className="line-clamp-3 text-sm text-muted-foreground">
+            <CardContent className="px-5 py-0">
+                <p className="text-sm text-slate-500 leading-relaxed line-clamp-3 font-medium">
                     {need.description}
                 </p>
-                <div className="mt-4 flex items-center gap-2 text-sm">
-                    <Users className="h-4 w-4" />
-                    <span>🔥 {need.participationCount} citoyens aident</span>
+                <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-slate-400">
+                    <div className="flex -space-x-2">
+                        {[1, 2, 3].map((i) => (
+                            <div key={i} className="h-7 w-7 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center shadow-sm">
+                                <Users className="h-3 w-3 text-slate-400" />
+                            </div>
+                        ))}
+                    </div>
+                    <span>{need.participationCount || 0} participants</span>
                 </div>
             </CardContent>
-            <CardFooter>
-                {session ? (
-                    <Button onClick={handleParticiper} disabled={isPending} className="w-full bg-[#50C878] hover:bg-[#50C878]/90">
-                        {isPending ? "..." : "Je participe"}
-                    </Button>
-                ) : (
-                    <Button variant="outline" className="w-full">Se connecter</Button>
-                )}
+            <CardFooter className="p-5 pt-6 mt-auto">
+                <Button
+                    onClick={handleParticiper}
+                    disabled={isPending || !session}
+                    className="w-full h-12 bg-primary hover:bg-red-700 text-white font-black rounded-2xl shadow-lg shadow-primary/20 transition-all active:scale-[0.98] disabled:opacity-50 border-none"
+                >
+                    {isPending ? "Traitement..." : session ? "Soutenir ce projet" : "Se connecter pour aider"}
+                </Button>
             </CardFooter>
         </Card>
     )

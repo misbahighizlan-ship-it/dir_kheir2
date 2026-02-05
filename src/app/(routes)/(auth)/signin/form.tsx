@@ -5,6 +5,7 @@ import {
   FormControl,
   FormField,
   FormItem,
+  FormLabel,
   FormMessage,
 } from "@/components/ui/form";
 import { useTransition } from "react";
@@ -56,25 +57,30 @@ export default function SignInForm() {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="z-50 my-8 flex w-full flex-col gap-5"
+        className="space-y-6"
       >
         <FormField
           control={form.control}
           name="email"
           render={({ field }) => (
-            <FormItem>
+            <FormItem className="space-y-3">
+              <FormLabel className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 ml-2">Adresse Email</FormLabel>
               <FormControl>
-                <InputStartIcon icon={MailIcon}>
+                <div className="relative group">
+                  <MailIcon className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30 group-focus-within:text-primary transition-colors" />
                   <Input
                     type="email"
-                    placeholder="Email"
-                    className={cn("peer ps-9", getInputClassName("email"))}
+                    placeholder="nom@exemple.com"
+                    className={cn(
+                      "h-14 pl-14 pr-6 bg-white/5 border-white/10 text-white placeholder:text-white/20 rounded-2xl focus:bg-white/10 focus:ring-4 focus:ring-primary/10 transition-all font-bold",
+                      getInputClassName("email")
+                    )}
                     disabled={isPending}
                     {...field}
                   />
-                </InputStartIcon>
+                </div>
               </FormControl>
-              <FormMessage />
+              <FormMessage className="text-xs font-bold text-red-400" />
             </FormItem>
           )}
         />
@@ -83,24 +89,32 @@ export default function SignInForm() {
           control={form.control}
           name="password"
           render={({ field }) => (
-            <FormItem>
+            <FormItem className="space-y-3">
+              <FormLabel className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 ml-2">Mot de passe</FormLabel>
               <FormControl>
-                <InputPasswordContainer>
+                <div className="relative group">
                   <Input
-                    id="input-23"
-                    className={cn("pe-9", getInputClassName("password"))}
-                    placeholder="Password"
+                    type="password"
+                    placeholder="••••••••"
+                    className={cn(
+                      "h-14 px-6 bg-white/5 border-white/10 text-white placeholder:text-white/20 rounded-2xl focus:bg-white/10 focus:ring-4 focus:ring-primary/10 transition-all font-bold",
+                      getInputClassName("password")
+                    )}
                     disabled={isPending}
                     {...field}
                   />
-                </InputPasswordContainer>
+                </div>
               </FormControl>
-              <FormMessage />
+              <FormMessage className="text-xs font-bold text-red-400" />
             </FormItem>
           )}
         />
-        <Button type="submit" disabled={isPending} className="mt-5 w-full">
-          Sign In
+        <Button
+          type="submit"
+          disabled={isPending}
+          className="w-full h-14 bg-primary hover:bg-red-700 text-white font-black uppercase tracking-[0.15em] rounded-2xl shadow-xl shadow-primary/20 transition-all hover:scale-[1.01] active:scale-[0.99] mt-4 border-none"
+        >
+          {isPending ? "Connexion..." : "Se connecter 🚀"}
         </Button>
       </form>
     </Form>
