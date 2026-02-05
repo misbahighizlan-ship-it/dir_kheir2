@@ -19,7 +19,7 @@ import { SignInSchema, SignInValues } from "./validate";
 import InputStartIcon from "../components/input-start-icon";
 import InputPasswordContainer from "../components/input-password";
 import { cn } from "@/lib/utils";
-import { AtSign } from "lucide-react";
+import { AtSign, MailIcon } from "lucide-react";
 
 export default function SignInForm() {
   const [isPending, startTransition] = useTransition();
@@ -28,14 +28,14 @@ export default function SignInForm() {
   const form = useForm<SignInValues>({
     resolver: zodResolver(SignInSchema),
     defaultValues: {
-      username: "",
+      email: "",
       password: "",
     },
   });
 
   function onSubmit(data: SignInValues) {
     startTransition(async () => {
-      const response = await signIn.username(data);
+      const response = await signIn.email(data);
 
       if (response.error) {
         console.log("SIGN_IN:", response.error.message);
@@ -49,7 +49,7 @@ export default function SignInForm() {
   const getInputClassName = (fieldName: keyof SignInValues) =>
     cn(
       form.formState.errors[fieldName] &&
-        "border-destructive/80 text-destructive focus-visible:border-destructive/80 focus-visible:ring-destructive/20",
+      "border-destructive/80 text-destructive focus-visible:border-destructive/80 focus-visible:ring-destructive/20",
     );
 
   return (
@@ -60,14 +60,15 @@ export default function SignInForm() {
       >
         <FormField
           control={form.control}
-          name="username"
+          name="email"
           render={({ field }) => (
             <FormItem>
               <FormControl>
-                <InputStartIcon icon={AtSign}>
+                <InputStartIcon icon={MailIcon}>
                   <Input
-                    placeholder="Username"
-                    className={cn("peer ps-9", getInputClassName("username"))}
+                    type="email"
+                    placeholder="Email"
+                    className={cn("peer ps-9", getInputClassName("email"))}
                     disabled={isPending}
                     {...field}
                   />

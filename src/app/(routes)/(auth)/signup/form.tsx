@@ -30,7 +30,6 @@ export default function SignUpForm() {
     defaultValues: {
       name: "",
       email: "",
-      username: "",
       password: "",
       confirmPassword: "",
       gender: false
@@ -54,7 +53,7 @@ export default function SignUpForm() {
   const getInputClassName = (fieldName: keyof SignUpValues) =>
     cn(
       form.formState.errors[fieldName] &&
-        "border-destructive/80 text-destructive focus-visible:border-destructive/80 focus-visible:ring-destructive/20",
+      "border-destructive/80 text-destructive focus-visible:border-destructive/80 focus-visible:ring-destructive/20",
     );
 
   return (
@@ -90,6 +89,7 @@ export default function SignUpForm() {
               <FormControl>
                 <InputStartIcon icon={MailIcon}>
                   <Input
+                    type="email"
                     placeholder="Email"
                     className={cn("peer ps-9", getInputClassName("email"))}
                     disabled={isPending}
@@ -102,25 +102,7 @@ export default function SignUpForm() {
           )}
         />
 
-        <FormField
-          control={form.control}
-          name="username"
-          render={({ field }) => (
-            <FormItem>
-              <FormControl>
-                <InputStartIcon icon={AtSign}>
-                  <Input
-                    placeholder="Username"
-                    className={cn("peer ps-9", getInputClassName("username"))}
-                    disabled={isPending}
-                    {...field}
-                  />
-                </InputStartIcon>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+
 
         <FormField
           control={form.control}
