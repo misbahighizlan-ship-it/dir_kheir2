@@ -3,10 +3,11 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { MapPin, Tag, Users, Heart } from "lucide-react"
+import { MapPin, Tag, Users, Heart, MessageCircle } from "lucide-react"
 import { participerAuBesoin } from "@/lib/actions/home-actions"
 import { useTransition } from "react"
 import { toast } from "sonner"
+import { WhatsAppButton } from "./WhatsAppButton"
 
 export function NeedCard({ need, session }: any) {
     const [isPending, startTransition] = useTransition()
@@ -54,14 +55,22 @@ export function NeedCard({ need, session }: any) {
                     <span>{need.participationCount || 0} participants</span>
                 </div>
             </CardContent>
-            <CardFooter className="p-5 pt-6 mt-auto">
+            <CardFooter className="p-5 pt-6 mt-auto gap-3 flex flex-col sm:flex-row items-center justify-between">
                 <Button
                     onClick={handleParticiper}
                     disabled={isPending || !session}
-                    className="w-full h-12 bg-primary hover:bg-red-700 text-white font-black rounded-2xl shadow-lg shadow-primary/20 transition-all active:scale-[0.98] disabled:opacity-50 border-none"
+                    className="w-full sm:flex-1 h-12 bg-primary hover:bg-red-700 text-white font-black rounded-2xl shadow-lg shadow-primary/20 transition-all active:scale-[0.98] disabled:opacity-50 border-none"
                 >
-                    {isPending ? "Traitement..." : session ? "Soutenir ce projet" : "Se connecter pour aider"}
+                    {isPending ? "Traitement..." : session ? "Soutenir" : "Connecter"}
                 </Button>
+                {need.whatsapp && (
+                    <WhatsAppButton
+                        number={need.whatsapp}
+                        label="WhatsApp"
+                        className="w-full sm:w-auto px-6 h-12 rounded-2xl font-black"
+                        message={`Salam! Je vous contacte via DirKhir pour : ${need.titre}`}
+                    />
+                )}
             </CardFooter>
         </Card>
     )

@@ -13,7 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { HeartHandshake, MapPin, Tag, Phone, Info, ArrowLeft } from "lucide-react";
+import { HeartHandshake, MapPin, Tag, Phone, Info, ArrowLeft, MessageCircle } from "lucide-react";
 import Link from "next/link";
 
 export default function CreateNeedPage() {
@@ -196,7 +196,7 @@ export default function CreateNeedPage() {
                                                 <FormItem className="space-y-3">
                                                     <FormLabel className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-2 flex items-center gap-2">
                                                         <div className="w-4 h-4 rounded-full bg-[#25D366] flex items-center justify-center text-[10px] text-white">
-                                                            <Phone className="w-2.5 h-2.5 fill-current" />
+                                                            <MessageCircle className="w-2.5 h-2.5 fill-current" />
                                                         </div>
                                                         Numéro de contact (WhatsApp)
                                                     </FormLabel>
